@@ -1,0 +1,435 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KD: Camera Lens - Manual</title><meta name="description" content="Bodycam, found footage, VHS, CCTV and film: the flaws of real cameras, as a stack of effects."><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4="><style>*{box-sizing:border-box}html{font:17px/1.62 system-ui,"Segoe UI",sans-serif;color:#14171C;background:#fff;scroll-behavior:smooth;scroll-padding-top:16px}body{margin:0}
+:root{--acc:#F2456E;--ink:#14171C;--grey:#5C6470;--line:#D9DDE3;--soft:#F4F5F7;--head:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow",sans-serif}
+header{background:var(--ink);color:#fff}header .in{max-width:1240px;margin:auto;padding:40px 24px;display:flex;flex-wrap:wrap;gap:28px;align-items:center}header .plate{display:flex}header .k{background:var(--acc);padding:12px}header .k img{width:92px;display:block}header .t{background:#fff;color:var(--ink);font:700 37px/1 var(--head);padding:0 26px 0 20px;display:flex;flex-direction:column;justify-content:center}
+header p{flex:1 1 300px;font-size:19px;margin:0}header .dl{display:flex;gap:10px;flex-wrap:wrap}header .dl a{background:var(--acc);color:var(--ink);font:600 16px var(--head);padding:10px 16px;text-decoration:none}header .dl a+a{background:none;color:#fff;border:1px solid #5C6470}
+.wrap{max-width:1240px;margin:auto;padding:0 24px;display:grid;grid-template-columns:260px minmax(0,1fr);gap:48px}nav{position:sticky;top:0;align-self:start;max-height:100vh;overflow:auto;padding:28px 0;font-size:15px}nav a{display:block;color:var(--grey);text-decoration:none;padding:3px 0 3px 12px;border-left:3px solid var(--line)}nav a.c{color:var(--ink);font-weight:600;margin-top:8px}nav a:hover,nav a:focus-visible{border-color:var(--acc);color:var(--ink)}main{padding:8px 0 80px;max-width:860px}
+h1{display:flex;background:var(--ink);color:#fff;font:700 27px/1.15 var(--head);margin:52px 0 20px}h1 b{background:var(--acc);color:var(--ink);min-width:58px;display:flex;align-items:center;justify-content:center}h1 span{padding:14px 20px}h2{font:700 22px/1.25 var(--head);margin:34px 0 10px;padding-left:12px;border-left:6px solid var(--acc)}.move h2{border:0;padding:0;display:flex;align-items:center;gap:12px;font-size:28px}.move h2 img{width:42px;background:var(--acc);padding:5px}.move{margin-top:52px}.tag{margin:0 0 10px}
+a{color:#7A4B00}code{font:.88em Consolas,ui-monospace,monospace;background:#EEF0F3;padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}pre{background:var(--ink);color:#E8EAEE;padding:16px 18px;border-left:6px solid var(--acc);overflow:auto;font:14px/1.55 Consolas,ui-monospace,monospace}pre code{background:none;padding:0;font:inherit}.codehilite .c1,.codehilite .cm{color:#9AA3B0}.codehilite .cp,.codehilite .cpf,.codehilite .k,.codehilite .kt{color:var(--acc)}.codehilite .s{color:#A8E0B0}
+table{border-collapse:collapse;width:100%;margin:14px 0 24px;font-size:15.5px;line-height:1.5}th{background:var(--ink);color:#fff;text-align:left;font:600 15px var(--head);padding:8px 10px}td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}tbody tr:nth-child(even) td{background:var(--soft)}td code{background:none;padding:0;font-weight:600}.set .n{width:30%}.set .d{width:15%}.tw{overflow-x:auto}
+figure{margin:18px 0 24px}figure img{width:100%;display:block;height:auto}figure.small img{max-width:420px}figcaption{color:var(--grey);font-size:15px;padding-top:6px}.call{display:flex;border:1px solid var(--line);background:var(--soft);margin:16px 0 22px}.call .lab{flex:0 0 130px;background:var(--acc);font:700 15.5px/1.3 var(--head);padding:12px}.call.warn .lab{background:var(--ink);color:#fff}.call>div{padding:4px 18px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 24px}.flow span{flex:1 1 130px;border:1px solid var(--ink);border-top:6px solid var(--acc);padding:10px;text-align:center;font:600 15.5px/1.35 var(--head)}.flow em{font-style:normal}.flow i{display:none}.flow code{background:none;padding:0;font:inherit}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;margin:18px 0}.grid a{border:1px solid var(--line);color:var(--ink);text-decoration:none}.grid img{width:100%;display:block;aspect-ratio:16/10;object-fit:cover;object-position:50% 100%}.grid b{display:block;font:600 16.5px var(--head);padding:8px 12px;border-top:5px solid var(--acc)}
+dl{margin:0 0 20px;border:1px solid var(--line)}dl div{display:flex;border-top:1px solid var(--line)}dl div:first-child{border:0}dt{flex:0 0 140px;background:var(--ink);color:#fff;font:600 15px var(--head);padding:8px 12px}dd{margin:0;padding:7px 14px}.move figure{margin-bottom:0}.break{display:none}footer{border-top:1px solid var(--line);color:var(--grey);font-size:15px;padding:24px;text-align:center}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:0}nav{position:static;max-height:none;padding:20px 0 0}nav a.s{display:none}header .t{font-size:28px}header .k img{width:70px}dt{flex-basis:104px}.call{flex-direction:column}.call .lab{flex:none}h1{font-size:23px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}</style></head><body><header><div class="in"><div class="plate"><div class="k"><img alt="KD" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHYxMiBoLTE3LjUgWiBNMTAgMjcgaDE3LjUgdjEyIGgtMTcuNSBaIE0xMCA0NCBoMTcuNSB2MTIgaC0xNy41IFogTTEwIDYxIGgxNy41IHYxMiBoLTE3LjUgWiBNMTAgNzggaDE3LjUgdjEyIGgtMTcuNSBaIE0zNSA0Ni4yNTAgTDcxLjkwNyAxNi41MzIgQTQwIDQwIDAgMCAwIDUwIDEwIEwzNSAxMCBaIE0zNSA1My43NTAgTDcxLjkwNyA4My40NjggQTQwIDQwIDAgMCAxIDUwIDkwIEwzNSA5MCBaIE00Mi4zMDEgNTAgTDc3Ljg5OSAyMS4zMzYgQTQwIDQwIDAgMCAxIDc3Ljg5OSA3OC42NjQgWiIgZmlsbD0iIzE0MTcxQyIvPjwvc3ZnPg=="></div><div class="t"><span>CAMERA</span><span>LENS</span></div></div><p>Bodycam, found footage, VHS, CCTV and film: the flaws of real cameras, as a stack of effects.</p><div class="dl"><a href="KDCameraLens_Documentation.pdf">Manual in PDF</a><a href="https://github.com/urielcruzmar/kd-camera-lens/issues">Support</a></div></div></header><div class="wrap"><nav aria-label="Contents"><a class="c" href="#c1">Overview</a><a class="s" href="#swhat-you-get1">What you get</a><a class="s" href="#swhat-you-need1">What you need</a><a class="c" href="#c2">Installation</a><a class="c" href="#c3">A look in five minutes</a><a class="s" href="#sin-the-editor3">In the editor</a><a class="s" href="#sin-the-level3">In the level</a><a class="s" href="#sfrom-blueprint3">From Blueprint</a><a class="c" href="#c4">The KD Camera Lens tab</a><a class="c" href="#c5">Presets</a><a class="s" href="#m-found-footage">Found Footage</a><a class="s" href="#m-vhs">VHS</a><a class="s" href="#m-bodycam">Bodycam</a><a class="s" href="#m-security-camera">Security Camera</a><a class="s" href="#m-analog-film">Analog Film</a><a class="s" href="#m-cheap-phone">Cheap Phone</a><a class="s" href="#m-action-cam">Action Cam</a><a class="s" href="#m-night-vision-tint-">Night Vision (tint)</a><a class="s" href="#m-cinematic">Cinematic</a><a class="s" href="#m-dirty-lens">Dirty Lens</a><a class="s" href="#m-dream">Dream</a><a class="s" href="#m-low-bitrate">Low Bitrate</a><a class="s" href="#m-dizzy">Dizzy</a><a class="s" href="#m-damage-flash">Damage Flash</a><a class="s" href="#m-signal-loss">Signal Loss</a><a class="c" href="#c6">Effects</a><a class="s" href="#schromatic-aberration6">Chromatic Aberration</a><a class="s" href="#slens-distortion6">Lens Distortion</a><a class="s" href="#sgrain6">Grain</a><a class="s" href="#svignette6">Vignette</a><a class="s" href="#ssharpen6">Sharpen</a><a class="s" href="#ssoften6">Soften</a><a class="s" href="#scolor-overlay6">Color Overlay</a><a class="s" href="#shalation6">Halation</a><a class="s" href="#scompression6">Compression</a><a class="s" href="#sinterlace6">Interlace</a><a class="s" href="#slens-dirt6">Lens Dirt</a><a class="s" href="#srolling-shutter6">Rolling Shutter</a><a class="s" href="#smotion-smear6">Motion Smear</a><a class="s" href="#scamera-auto-exposure6">Camera Auto Exposure</a><a class="s" href="#scamera-osd6">Camera OSD</a><a class="s" href="#ssignal-loss6">Signal Loss</a><a class="c" href="#c7">Volumes and layers</a><a class="s" href="#skd-camera-lens-volume7">KD Camera Lens Volume</a><a class="s" href="#slayers7">Layers</a><a class="c" href="#c8">Components</a><a class="s" href="#skd-camera-lens8">KD Camera Lens</a><a class="s" href="#skd-camera-lens-signal8">KD Camera Lens Signal</a><a class="s" href="#smultiplayer-and-split-screen8">Multiplayer and split screen</a><a class="c" href="#c9">C++: writing your own effect</a><a class="c" href="#c10">Notes and troubleshooting</a><a class="s" href="#snotes10">Notes</a><a class="s" href="#snothing-changes-on-screen10">Nothing changes on screen</a><a class="s" href="#srolling-shutter-or-motion-smear-do-nothing10">Rolling Shutter or Motion Smear do nothing</a><a class="s" href="#sthe-exposure-does-not-pump10">The exposure does not pump</a><a class="s" href="#ssupport10">Support</a></nav><main><h1 id="c1"><b>1</b><span>Overview</span></h1>
+<p>KD: Camera Lens makes the picture look as if a real camera took it: a bodycam, a camcorder, a VHS tape, a security camera, a cheap phone or analog film. Each flaw is an effect, a render pass drawn after the tonemapper. Effects are stacked in a <strong>preset</strong>, in any order, and a preset is blended in by a <strong>volume</strong> in the level or by a <strong>layer</strong> pushed from Blueprint or C++.</p>
+<div class="flow"><span><em><strong>Scene</strong></em></span><i></i><span><em>Tonemapper</em></span><i></i><span><em><strong>Your preset</strong>: effects, top to bottom</em></span><i></i><span><em><strong>Screen</strong></em></span></div>
+
+<figure><img loading="lazy" alt="Without the plugin: the plain image from Unreal." src="img/manual_none.jpg"><figcaption>Without the plugin: the plain image from Unreal.</figcaption></figure>
+
+<figure><img loading="lazy" alt="The same view with DA_KDLens_FoundFootage, one of the 15 presets." src="img/p_FoundFootage.jpg"><figcaption>The same view with DA_KDLens_FoundFootage, one of the 15 presets.</figcaption></figure>
+<h2 id="swhat-you-get1">What you get</h2>
+<ul>
+<li><strong>16 effects</strong>, from lens flaws (distortion, fringes, dirt, halation) to sensor and recording flaws (rolling shutter, smear, pumping exposure, compression, interlacing, signal loss) and an on-screen display with its own pixel font.</li>
+<li><strong>15 presets</strong> ready to use or to copy, and a demo level with one station per preset.</li>
+<li><strong>The KD Camera Lens tab</strong>, to build a look while you watch it in the viewport or in Play In Editor.</li>
+<li><strong>Volumes</strong> that blend looks by place, <strong>layers</strong> for gameplay (night vision, damage, a camera you pick up) and two components that do it without Blueprint wiring.</li>
+</ul>
+<h2 id="swhat-you-need1">What you need</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unreal Engine</td>
+<td>5.7, 5.8 or 5.9</td>
+</tr>
+<tr>
+<td>Platform</td>
+<td>Windows 64-bit, desktop renderer (Shader Model 5 or later)</td>
+</tr>
+<tr>
+<td>Dependencies</td>
+<td>None outside the engine</td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="c2"><b>2</b><span>Installation</span></h1>
+<ol>
+<li>Install <strong>KD: Camera Lens</strong> from Fab into your engine, or copy the <code>KDCameraLens</code> folder into <code>YourProject/Plugins/</code>.</li>
+<li>In <strong>Edit &gt; Plugins</strong>, enable <em>KD: Camera Lens</em> and restart the editor.</li>
+<li>To see the example content, open the Content Browser settings and tick <strong>Show Plugin Content</strong>. It is under <strong>KDCameraLens Content</strong>.</li>
+</ol>
+<p>For C++:</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// .Build.cs</span>
+<span class="n">PrivateDependencyModuleNames</span><span class="p">.</span><span class="n">Add</span><span class="p">(</span><span class="s">"KDCameraLens"</span><span class="p">);</span>
+
+<span class="c1">// your .cpp</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"KDCameraLensSubsystem.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"KDCameraLensPreset.h"</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">"KDCameraLensEffects.h"</span>
+</code></pre></div>
+
+<h1 id="c3" class="keep"><b>3</b><span>A look in five minutes</span></h1>
+<h2 id="sin-the-editor3">In the editor</h2>
+<ol>
+<li>Open <strong>Tools &gt; KD Camera Lens</strong>.</li>
+<li>In <strong>Preset</strong>, pick <code>DA_KDLens_VHS</code> (or press <strong>New</strong> for an empty one).</li>
+<li>Tick <strong>Preview in viewport</strong>: the level viewport now shows the look.</li>
+<li>Change the effects, then <strong>Save</strong> (or <strong>Save As...</strong> to keep the original).</li>
+</ol>
+<h2 id="sin-the-level3">In the level</h2>
+<ol>
+<li><strong>Place Actors</strong>, search for <em>Lens</em>, and drop a <strong>KD Camera Lens Volume</strong>.</li>
+<li>Set its <strong>Preset</strong>. Scale the volume over the area, or tick <strong>Unbound</strong> for the whole level.</li>
+<li>Press Play. Walking in, the look fades in over <strong>Blend Radius</strong>.</li>
+</ol>
+<h2 id="sfrom-blueprint3">From Blueprint</h2>
+<ol>
+<li><strong>Get KDCameraLensSubsystem</strong> (any Blueprint with a world).</li>
+<li><strong>Add Layer</strong> with a preset, a weight and a blend-in time. Keep the returned <strong>Handle</strong>.</li>
+<li>Later, <strong>Set Layer Weight</strong> or <strong>Remove Layer</strong> with that handle.</li>
+</ol>
+<div class="codehilite"><pre><span></span><code><span class="n">UKDCameraLensSubsystem</span><span class="o">*</span><span class="w"> </span><span class="n">Lens</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">GetWorld</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">GetSubsystem</span><span class="o">&lt;</span><span class="n">UKDCameraLensSubsystem</span><span class="o">&gt;</span><span class="p">();</span>
+<span class="n">FKDCameraLensLayerHandle</span><span class="w"> </span><span class="n">NightVision</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Lens</span><span class="o">-&gt;</span><span class="n">AddLayer</span><span class="p">(</span><span class="n">NightVisionPreset</span><span class="p">,</span><span class="w"> </span><span class="mf">1.f</span><span class="p">,</span><span class="w"> </span><span class="mf">0.4f</span><span class="p">);</span><span class="w">   </span><span class="c1">// fades in over 0.4 s</span>
+<span class="c1">// ...</span>
+<span class="n">Lens</span><span class="o">-&gt;</span><span class="n">RemoveLayer</span><span class="p">(</span><span class="n">NightVision</span><span class="p">,</span><span class="w"> </span><span class="mf">0.4f</span><span class="p">);</span>
+</code></pre></div>
+<div class="call tip"><b class="lab">The demo level</b><div><p>Open <code>Demo/L_KDCameraLensDemo</code> and press Play. Walk forward: every station is a volume with one preset, labelled with its name.</p></div></div>
+<h1 id="c4"><b>4</b><span>The KD Camera Lens tab</span></h1>
+<p><strong>Tools &gt; KD Camera Lens</strong> builds a look while you watch it. Right-click a preset in the Content Browser &gt; <strong>Edit in KD Camera Lens</strong> opens it there.</p>
+<figure><img loading="lazy" alt="The tab with Found Footage open and its Camera OSD selected." src="img/manual_tab.jpg"><figcaption>The tab with Found Footage open and its Camera OSD selected.</figcaption></figure>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Preset</strong></td>
+<td>The preset being edited. The tab works on a copy: the asset only changes on <strong>Save</strong>.</td>
+</tr>
+<tr>
+<td><strong>New</strong></td>
+<td>Starts an empty preset (saved with <strong>Save As...</strong>).</td>
+</tr>
+<tr>
+<td><strong>Save / Save As... / Revert</strong></td>
+<td>Writes the copy into the preset, into a new preset, or throws the changes away.</td>
+</tr>
+<tr>
+<td><strong>Preview in viewport</strong></td>
+<td>Draws the stack in the level viewport (switched to realtime meanwhile) and in Play In Editor while it runs.</td>
+</tr>
+<tr>
+<td><strong>Weight</strong></td>
+<td>Fades the preview, as a volume's or layer's weight would.</td>
+</tr>
+<tr>
+<td><strong>Solo</strong></td>
+<td>Hides the volumes and the other layers, so you see this stack alone.</td>
+</tr>
+<tr>
+<td><strong>+ Add Effect</strong></td>
+<td>Adds an effect at the end of the stack.</td>
+</tr>
+<tr>
+<td><strong>The list</strong></td>
+<td>The stack, drawn top to bottom. Tick an effect on or off, move it up or down, duplicate or delete it. Ctrl+Z undoes.</td>
+</tr>
+<tr>
+<td><strong>The settings</strong></td>
+<td>The selected effect's settings, on the right.</td>
+</tr>
+</tbody>
+</table></div>
+<div class="call note"><b class="lab">The order matters</b><div><p>Effects are applied one after another. Distortion before the on-screen display keeps the text straight; distortion after it bends the text with the image. Grain after compression stays fine; grain before it is smeared into blocks.</p></div></div>
+<h1 id="c5"><b>5</b><span>Presets</span></h1>
+<p>The presets are in <code>KDCameraLens/Presets</code>. Use them as they are, or duplicate one and change it. Every preset is a list of the effects in chapter 6 with their settings.</p>
+<div class="grid"><a href="#m-found-footage"><img loading="lazy" alt="" src="img/p_FoundFootage_s.jpg"><b>Found Footage</b></a><a href="#m-vhs"><img loading="lazy" alt="" src="img/p_VHS_s.jpg"><b>VHS</b></a><a href="#m-bodycam"><img loading="lazy" alt="" src="img/p_Bodycam_s.jpg"><b>Bodycam</b></a><a href="#m-security-camera"><img loading="lazy" alt="" src="img/p_SecurityCam_s.jpg"><b>Security Camera</b></a><a href="#m-analog-film"><img loading="lazy" alt="" src="img/p_AnalogFilm_s.jpg"><b>Analog Film</b></a><a href="#m-cheap-phone"><img loading="lazy" alt="" src="img/p_CheapPhone_s.jpg"><b>Cheap Phone</b></a><a href="#m-action-cam"><img loading="lazy" alt="" src="img/p_ActionCam_s.jpg"><b>Action Cam</b></a><a href="#m-night-vision-tint-"><img loading="lazy" alt="" src="img/p_NightVisionTint_s.jpg"><b>Night Vision (tint)</b></a><a href="#m-cinematic"><img loading="lazy" alt="" src="img/p_Cinematic_s.jpg"><b>Cinematic</b></a><a href="#m-dirty-lens"><img loading="lazy" alt="" src="img/p_DirtyLens_s.jpg"><b>Dirty Lens</b></a><a href="#m-dream"><img loading="lazy" alt="" src="img/p_Dream_s.jpg"><b>Dream</b></a><a href="#m-low-bitrate"><img loading="lazy" alt="" src="img/p_LowBitrate_s.jpg"><b>Low Bitrate</b></a><a href="#m-dizzy"><img loading="lazy" alt="" src="img/p_Dizzy_s.jpg"><b>Dizzy</b></a><a href="#m-damage-flash"><img loading="lazy" alt="" src="img/p_DamageFlash_s.jpg"><b>Damage Flash</b></a><a href="#m-signal-loss"><img loading="lazy" alt="" src="img/p_SignalLoss_s.jpg"><b>Signal Loss</b></a></div>
+
+<section class="move"><h2 id="m-found-footage"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Found Footage</h2><p class="tag"><code>DA_KDLens_FoundFootage</code></p><figure class="tight"><img loading="lazy" alt="" src="img/p_FoundFootage.jpg"></figure><dl><div><dt>Effects</dt><dd>Motion Smear, Rolling Shutter, Camera Auto Exposure, Soften, Grain, Vignette, Camera OSD</dd></div><div><dt>Use it for</dt><dd>Found-footage horror, camcorder sequences</dd></div><div><dt>Shows</dt><dd>REC, timecode, date and time</dd></div></dl></section>
+<p>A handheld camcorder. Fast turns smear and leave trails, the exposure lags and pumps, the corners show REC, the timecode and a date.</p>
+<section class="move"><h2 id="m-vhs"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">VHS</h2><p class="tag"><code>DA_KDLens_VHS</code></p><figure class="tight"><img loading="lazy" alt="" src="img/p_VHS.jpg"></figure><dl><div><dt>Effects</dt><dd>Signal Loss (tracking only), Interlace, Soften, Chromatic Aberration, Sharpen, Color Overlay, Grain, Camera OSD</dd></div><div><dt>Use it for</dt><dd>Tapes, flashbacks, 80s and 90s scenes</dd></div><div><dt>Shows</dt><dd>PLAY, SP, date and time</dd></div></dl></section>
+<p>A worn tape played back: a rolling band of tracking noise, interlaced lines, soft picture with sharpening halos and colour ghosts.</p>
+<section class="move"><h2 id="m-bodycam"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Bodycam</h2><p class="tag"><code>DA_KDLens_Bodycam</code></p><figure class="tight"><img loading="lazy" alt="" src="img/p_Bodycam.jpg"></figure><dl><div><dt>Effects</dt><dd>Rolling Shutter, Camera Auto Exposure, Lens Distortion, Chromatic Aberration, Sharpen, Grain, Vignette, Camera OSD</dd></div><div><dt>Use it for</dt><dd>Bodycam shooters, police footage</dd></div><div><dt>Shows</dt><dd>Date, time and unit number</dd></div></dl></section>
+<p>A wide body-worn camera: strong barrel distortion, skew on fast turns, light vibration, pumping exposure, digital noise and a timestamp.</p>
+<section class="move"><h2 id="m-security-camera"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Security Camera</h2><p class="tag"><code>DA_KDLens_SecurityCam</code></p><figure class="tight"><img loading="lazy" alt="" src="img/p_SecurityCam.jpg"></figure><dl><div><dt>Effects</dt><dd>Lens Distortion, Soften, Interlace, Compression, Sharpen, Color Overlay, Grain, Vignette, Camera OSD</dd></div><div><dt>Use it for</dt><dd>CCTV, monitors, surveillance gameplay</dd></div><div><dt>Shows</dt><dd>Camera name, date and time</dd></div></dl></section>
+<p>A cheap CCTV camera: green cast, interlaced at 30 fields a second, compressed, heavy grain at 15 frames a second.</p>
+<section class="move"><h2 id="m-analog-film"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Analog Film</h2><p class="tag"><code>DA_KDLens_AnalogFilm</code></p><figure class="tight"><img loading="lazy" alt="" src="img/p_AnalogFilm.jpg"></figure><dl><div><dt>Effects</dt><dd>Halation, Soften, Color Overlay, Grain, Vignette</dd></div><div><dt>Use it for</dt><dd>Period pieces, menus, cutscenes</dd></div></dl></section>
+<p>Film: red-orange halation around bright areas, soft and warm, grain at 24 frames a second.</p>
+<section class="move"><h2 id="m-cheap-phone"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Cheap Phone</h2><p class="tag"><code>DA_KDLens_CheapPhone</code></p><figure class="tight"><img loading="lazy" alt="" src="img/p_CheapPhone.jpg"></figure><dl><div><dt>Effects</dt><dd>Camera Auto Exposure, Motion Smear, Compression, Sharpen, Grain, Chromatic Aberration, Color Overlay</dd></div><div><dt>Use it for</dt><dd>Phone recordings, social-media footage</dd></div></dl></section>
+<p>A low-end phone: compressed, over-sharpened, colour noise, blown highlights and an exposure that hunts.</p>
+<section class="move"><h2 id="m-action-cam"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Action Cam</h2><p class="tag"><code>DA_KDLens_ActionCam</code></p><figure class="tight"><img loading="lazy" alt="" src="img/p_ActionCam.jpg"></figure><dl><div><dt>Effects</dt><dd>Rolling Shutter, Lens Distortion, Chromatic Aberration, Sharpen, Lens Dirt, Vignette</dd></div><div><dt>Use it for</dt><dd>Helmet and vehicle cameras, extreme sports</dd></div></dl></section>
+<p>A fisheye action camera: crisp, wide, with the jello wobble of a vibrating mount and a little dirt on the lens.</p>
+<section class="move"><h2 id="m-night-vision-tint-"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Night Vision (tint)</h2><p class="tag"><code>DA_KDLens_NightVisionTint</code></p><figure class="tight"><img loading="lazy" alt="" src="img/p_NightVisionTint.jpg"></figure><dl><div><dt>Effects</dt><dd>Soften, Color Overlay, Grain, Vignette</dd></div><div><dt>Use it for</dt><dd>A night-vision key, recordings</dd></div></dl></section>
+<p>Green, grainy, with a round tube vignette. It is a tint: it does not brighten a dark scene. Pair it with your own exposure change.</p>
+<section class="move"><h2 id="m-cinematic"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Cinematic</h2><p class="tag"><code>DA_KDLens_Cinematic</code></p><figure class="tight"><img loading="lazy" alt="" src="img/p_Cinematic.jpg"></figure><dl><div><dt>Effects</dt><dd>Halation, Lens Dirt, Chromatic Aberration, Grain, Vignette</dd></div><div><dt>Use it for</dt><dd>A subtle finish on any game</dd></div></dl></section>
+<p>A light touch: a little glow, dirt lit by bright lights, fringes at the edges, fine grain and a soft vignette.</p>
+<section class="move"><h2 id="m-dirty-lens"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Dirty Lens</h2><p class="tag"><code>DA_KDLens_DirtyLens</code></p><figure class="tight"><img loading="lazy" alt="" src="img/p_DirtyLens.jpg"></figure><dl><div><dt>Effects</dt><dd>Lens Dirt, Halation, Vignette</dd></div><div><dt>Use it for</dt><dd>Dust, rain-spotted or smudged lenses</dd></div></dl></section>
+<p>Spots and smudges that light up when a bright light is in view, with a soft glow.</p>
+<section class="move"><h2 id="m-dream"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Dream</h2><p class="tag"><code>DA_KDLens_Dream</code></p><figure class="tight"><img loading="lazy" alt="" src="img/p_Dream.jpg"></figure><dl><div><dt>Effects</dt><dd>Halation, Soften, Color Overlay, Vignette</dd></div><div><dt>Use it for</dt><dd>Dreams, memories, fainting</dd></div></dl></section>
+<p>Glowing soft focus with a bright, white vignette.</p>
+<section class="move"><h2 id="m-low-bitrate"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Low Bitrate</h2><p class="tag"><code>DA_KDLens_LowBitrate</code></p><figure class="tight"><img loading="lazy" alt="" src="img/p_LowBitrate.jpg"></figure><dl><div><dt>Effects</dt><dd>Soften, Compression</dd></div><div><dt>Use it for</dt><dd>Bad streams, video calls, cheap recorders</dd></div></dl></section>
+<p>8x8 blocks, flat detail and smeared colour, as a stream starved of bandwidth.</p>
+<section class="move"><h2 id="m-dizzy"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Dizzy</h2><p class="tag"><code>DA_KDLens_Dizzy</code></p><figure class="tight"><img loading="lazy" alt="" src="img/p_Dizzy.jpg"></figure><dl><div><dt>Effects</dt><dd>Lens Distortion, Chromatic Aberration, Soften</dd></div><div><dt>Use it for</dt><dd>Drunk, poisoned, concussed</dd></div></dl></section>
+<p>Pincushion distortion, strong fringes and blur.</p>
+<section class="move"><h2 id="m-damage-flash"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Damage Flash</h2><p class="tag"><code>DA_KDLens_DamageFlash</code></p><figure class="tight"><img loading="lazy" alt="" src="img/p_DamageFlash.jpg"></figure><dl><div><dt>Effects</dt><dd>Vignette, Chromatic Aberration, Color Overlay</dd></div><div><dt>Use it for</dt><dd>Hits, with the component's Pulse</dd></div></dl></section>
+<p>Red edges. Made to be flashed: call <strong>Pulse</strong> on a <em>KD Camera Lens</em> component from your damage event.</p>
+<section class="move"><h2 id="m-signal-loss"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+PHBhdGggZD0iTTEwIDEwIGgxNy41IHY4MCBoLTE3LjUgWiBNMzUgNDYuMjUwIEw3MS45MDcgMTYuNTMyIEE0MCA0MCAwIDAgMCA1MCAxMCBMMzUgMTAgWiBNMzUgNTMuNzUwIEw3MS45MDcgODMuNDY4IEE0MCA0MCAwIDAgMSA1MCA5MCBMMzUgOTAgWiBNNDIuMzAxIDUwIEw3Ny44OTkgMjEuMzM2IEE0MCA0MCAwIDAgMSA3Ny44OTkgNzguNjY0IFoiIGZpbGw9IiMxNDE3MUMiLz48L3N2Zz4=">Signal Loss</h2><p class="tag"><code>DA_KDLens_SignalLoss</code></p><figure class="tight"><img loading="lazy" alt="" src="img/p_SignalLoss.jpg"></figure><dl><div><dt>Effects</dt><dd>Signal Loss</dd></div><div><dt>Use it for</dt><dd>Drones, remote cameras, jamming, EMP</dd></div><div><dt>Driven by</dt><dd>The KD Camera Lens Signal component</dd></div></dl></section>
+<p>Glitches, tracking noise, snow and a rolling picture. Its weight is how bad the signal is: drive it with the <em>KD Camera Lens Signal</em> component (chapter 8).</p>
+<h1 id="c6"><b>6</b><span>Effects</span></h1>
+<p>Every effect has two settings of its own: <strong>Enabled</strong>, and <strong>Intensity</strong>, how much of it is mixed over the image (0 to 1). Intensity is multiplied by the weight of the volume or layer. Sizes in pixels are given at 1080p and scaled with the resolution, so a look is the same at any size.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>b<wbr>Enabled</code></td><td class="d">on</td><td>Off: the effect is skipped.</td></tr><tr><td class="n"><code>Intensity</code></td><td class="d">1</td><td>How much of this effect is mixed over the image (0..1). Multiplied by the volume or layer weight.</td></tr></tbody></table></div>
+<h2 id="schromatic-aberration6">Chromatic Aberration</h2>
+<figure><img loading="lazy" alt="Colour fringes towards the edges." src="img/e_ChromaticAberration.jpg"><figcaption>Colour fringes towards the edges.</figcaption></figure>
+<p>The colour channels are pulled apart towards the edges. Few samples give sharp ghost images; many give a soft rainbow fringe.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Amount</code></td><td class="d">0.008</td><td>Shift at the corners, as a fraction of the screen&#x27;s half height.</td></tr><tr><td class="n"><code>Start<wbr>Radius</code></td><td class="d">0.2</td><td>Distance from the centre (0 centre, 1 corner) where the fringes start.</td></tr><tr><td class="n"><code>Channel<wbr>Shift</code></td><td class="d">1.0, 0.0, -1.0</td><td>Shift of each channel (R, G, B) relative to Amount. Positive = outwards.</td></tr><tr><td class="n"><code>Samples</code></td><td class="d">6</td><td>Samples along the shift. 1 = three sharp ghost images; more = a soft rainbow fringe.</td></tr></tbody></table></div>
+<h2 id="slens-distortion6">Lens Distortion</h2>
+<figure><img loading="lazy" alt="Barrel distortion: straight lines bow outwards." src="img/e_DistortionBarrel.jpg"><figcaption>Barrel distortion: straight lines bow outwards.</figcaption></figure>
+<p>Barrel (wide lenses, bodycams, action cams) or pincushion (telephoto, a dizzy look). <strong>Auto Fit</strong> zooms in just enough to keep the corners filled; bicubic sampling keeps the stretched centre sharp.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Distortion</code></td><td class="d">0.15</td><td>Main distortion. Positive = barrel, negative = pincushion.</td></tr><tr><td class="n"><code>Corner<wbr>Distortion</code></td><td class="d">0</td><td>Extra distortion that only acts near the corners (moustache shapes when its sign is opposite).</td></tr><tr><td class="n"><code>b<wbr>Auto<wbr>Fit</code></td><td class="d">on</td><td>Zooms in just enough to keep the corners filled.</td></tr><tr><td class="n"><code>Zoom</code></td><td class="d">1</td><td>Manual zoom when Auto Fit is off: 1 = none, above 1 zooms in.</td></tr><tr><td class="n"><code>Edge<wbr>Color</code></td><td class="d">Black</td><td>Colour where the image runs out.</td></tr><tr><td class="n"><code>b<wbr>High<wbr>Quality<wbr>Filter</code></td><td class="d">on</td><td>Bicubic (Catmull-Rom) sampling: the stretched centre stays sharp. Off = bilinear, slightly cheaper and softer.</td></tr></tbody></table></div>
+<h2 id="sgrain6">Grain</h2>
+<figure><img loading="lazy" alt="Film grain, stronger in the shadows." src="img/e_Grain.jpg"><figcaption>Film grain, stronger in the shadows.</figcaption></figure>
+<p>Procedural grain: monochrome like film or coloured like a digital sensor, stronger in shadows and mid tones, refreshed at its own frame rate.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Strength</code></td><td class="d">0.15</td><td>How strong the grain is.</td></tr><tr><td class="n"><code>Size</code></td><td class="d">1.5</td><td>Size of a grain in pixels.</td></tr><tr><td class="n"><code>Colorfulness</code></td><td class="d">0</td><td>0 = monochrome (film), 1 = coloured per channel (digital sensor).</td></tr><tr><td class="n"><code>Luminance<wbr>Response</code></td><td class="d">0.6</td><td>0 = same everywhere, 1 = mostly in shadows and mid tones.</td></tr><tr><td class="n"><code>Frames<wbr>Per<wbr>Second</code></td><td class="d">24</td><td>New pattern this many times a second (24 = film). 0 = every rendered frame.</td></tr></tbody></table></div>
+<h2 id="svignette6">Vignette</h2>
+<figure><img loading="lazy" alt="Dark corners." src="img/e_Vignette.jpg"><figcaption>Dark corners.</figcaption></figure>
+<p>Darker or tinted edges, round or following the shape of the screen. A white vignette gives a dreamy look; a red one, damage.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Strength</code></td><td class="d">0.5</td><td>How dark (or how strongly tinted) the edges get.</td></tr><tr><td class="n"><code>Radius</code></td><td class="d">0.55</td><td>Where the fall-off starts (0 centre, 1 corner).</td></tr><tr><td class="n"><code>Softness</code></td><td class="d">0.5</td><td>Width of the fall-off.</td></tr><tr><td class="n"><code>Roundness</code></td><td class="d">1</td><td>0 = follows the screen&#x27;s shape, 1 = a circle.</td></tr><tr><td class="n"><code>Color</code></td><td class="d">Black</td><td>Colour of the edges: black darkens, white brightens, red for damage.</td></tr></tbody></table></div>
+<h2 id="ssharpen6">Sharpen</h2>
+<figure><img loading="lazy" alt="Over-sharpened: bright halos along the edges." src="img/e_Sharpen.jpg"><figcaption>Over-sharpened: bright halos along the edges.</figcaption></figure>
+<p>An unsharp mask. Small radii sharpen; large radii give the halos of cheap phones and CCTV. <strong>Threshold</strong> leaves noise and flat areas alone.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Amount</code></td><td class="d">0.6</td><td>How strongly edges are sharpened.</td></tr><tr><td class="n"><code>Radius</code></td><td class="d">1</td><td>Pixels. Larger radii give the halo look of cheap cameras.</td></tr><tr><td class="n"><code>Threshold</code></td><td class="d">0</td><td>Differences below this are left alone, so noise and flat areas are not sharpened.</td></tr></tbody></table></div>
+<h2 id="ssoften6">Soften</h2>
+<figure><img loading="lazy" alt="A soft, out-of-focus picture." src="img/e_Soften.jpg"><figcaption>A soft, out-of-focus picture.</figcaption></figure>
+<p>A blur that looks the same at any resolution.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Radius</code></td><td class="d">2</td><td>Pixels at 1080p; scaled with the resolution so it looks the same everywhere.</td></tr></tbody></table></div>
+<h2 id="scolor-overlay6">Color Overlay</h2>
+<figure><img loading="lazy" alt="A warm-to-cold gradient over the image." src="img/e_ColorOverlay.jpg"><figcaption>A warm-to-cold gradient over the image.</figcaption></figure>
+<p>A flat colour or a top-to-bottom gradient, blended with Normal, Multiply, Screen, Overlay or Add. Multiply with a light colour is a colour cast; Screen lifts the blacks.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Blend<wbr>Mode</code></td><td class="d">Multiply</td><td>Normal, Multiply (a colour cast), Screen (lifts the blacks), Overlay or Add.</td></tr><tr><td class="n"><code>Top<wbr>Color</code></td><td class="d">0.8, 0.95, 1, 1</td><td>Colour at the top. Alpha = opacity.</td></tr><tr><td class="n"><code>Bottom<wbr>Color</code></td><td class="d">0.8, 0.95, 1, 1</td><td>Colour at the bottom. Alpha = opacity. Same as Top for a flat colour.</td></tr></tbody></table></div>
+<h2 id="shalation6">Halation</h2>
+<figure><img loading="lazy" alt="Bright areas bleed a red-orange glow." src="img/e_Halation.jpg"><figcaption>Bright areas bleed a red-orange glow.</figcaption></figure>
+<p>Bright areas bleed a tinted glow into their surroundings: red-orange for film, white for a plain glow. The threshold is screen brightness (0 to 1), since the effect works after the tonemapper.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Strength</code></td><td class="d">0.6</td><td>How strong the glow is.</td></tr><tr><td class="n"><code>Threshold</code></td><td class="d">0.7</td><td>Brightness (0..1, as on screen) where the glow starts. Lower = more of the image glows.</td></tr><tr><td class="n"><code>Softness</code></td><td class="d">0.2</td><td>Soft start above the threshold, so the glow does not switch on abruptly.</td></tr><tr><td class="n"><code>Radius</code></td><td class="d">12</td><td>Size of the glow in pixels at 1080p (scaled with the resolution).</td></tr><tr><td class="n"><code>Tint</code></td><td class="d">1, 0.3, 0.1</td><td>Colour of the glow. Film halation is red-orange; white gives a plain bloom-like glow.</td></tr></tbody></table></div>
+<h2 id="scompression6">Compression</h2>
+<figure><img loading="lazy" alt="8x8 blocks of a starved video stream." src="img/e_Compression.jpg"><figcaption>8x8 blocks of a starved video stream.</figcaption></figure>
+<p>JPEG and MPEG blocks: the picture is coded in 8x8 blocks with real quantisation tables and colour at half resolution. <strong>Quality</strong> behaves like a JPEG quality setting.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Quality</code></td><td class="d">15</td><td>Like a JPEG quality setting: 100 = no visible loss, 10 = strong blocks, 1 = almost only flat blocks.</td></tr><tr><td class="n"><code>Block<wbr>Scale</code></td><td class="d">1</td><td>Size of one coded pixel at 1080p. 1 = 8-pixel blocks; 2 = half resolution with 16-pixel blocks.</td></tr></tbody></table></div>
+<h2 id="sinterlace6">Interlace</h2>
+<figure><img loading="lazy" alt="Comb lines on a turning camera." src="img/e_Interlace.jpg"><figcaption>Comb lines on a turning camera.</figcaption></figure>
+<p>Alternate lines come from the previous field: anything that moves shows comb lines. <strong>Field Darkness</strong> adds scanlines even when nothing moves.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Fields<wbr>Per<wbr>Second</code></td><td class="d">60</td><td>Fields a second (60 = NTSC, 50 = PAL). 0 = a new field every rendered frame.</td></tr><tr><td class="n"><code>Line<wbr>Height</code></td><td class="d">1</td><td>Height of a line in pixels at 1080p (scaled with the resolution).</td></tr><tr><td class="n"><code>Field<wbr>Darkness</code></td><td class="d">0.1</td><td>Darkens the lines of the old field: visible scanlines even when nothing moves.</td></tr></tbody></table></div>
+<h2 id="slens-dirt6">Lens Dirt</h2>
+<figure><img loading="lazy" alt="Spots on the glass, lit by the lights in view." src="img/e_LensDirt.jpg"><figcaption>Spots on the glass, lit by the lights in view.</figcaption></figure>
+<p>Dust and smudges on the glass that only show where bright light is near. Procedural bokeh spots by default, or your own dirt texture (its RGB lights up).</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Strength</code></td><td class="d">1</td><td>How bright the lit dirt gets.</td></tr><tr><td class="n"><code>Threshold</code></td><td class="d">0.6</td><td>Brightness (0..1, as on screen) that starts lighting the dirt.</td></tr><tr><td class="n"><code>Softness</code></td><td class="d">0.3</td><td>Soft start above the threshold.</td></tr><tr><td class="n"><code>Radius</code></td><td class="d">120</td><td>How far light spreads over the glass, in pixels at 1080p.</td></tr><tr><td class="n"><code>Tint</code></td><td class="d">1, 0.95, 0.85</td><td></td></tr><tr><td class="n"><code>Dirt<wbr>Texture</code></td><td class="d">none</td><td>Your own dirt mask (stretched over the screen, its RGB lights up). Empty = procedural bokeh spots and smudges.</td></tr><tr><td class="n"><code>Spot<wbr>Size</code></td><td class="d">1</td><td>Procedural dirt: size of the spots.</td></tr><tr><td class="n"><code>Density</code></td><td class="d">0.5</td><td>Procedural dirt: how many spots (0..1).</td></tr><tr><td class="n"><code>Seed</code></td><td class="d">0</td><td>Procedural dirt: another seed gives another lens.</td></tr></tbody></table></div>
+<h2 id="srolling-shutter6">Rolling Shutter</h2>
+<figure><img loading="lazy" alt="A fast turn: vertical lines lean." src="img/e_RollingShutter.jpg"><figcaption>A fast turn: vertical lines lean.</figcaption></figure>
+<p>A sensor read row by row: fast turns skew the picture and camera roll twists it. <strong>Wobble</strong> adds the jello of a vibrating mount. The effect follows the camera's rotation, which it measures itself; nothing has to be fed in.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Readout<wbr>Time</code></td><td class="d">0.03 s</td><td>Seconds to read the sensor from top to bottom. Phones and action cams: 0.01-0.03; exaggerated: 0.05+.</td></tr><tr><td class="n"><code>Motion<wbr>Scale</code></td><td class="d">1</td><td>Multiplies the camera motion (1 = physically right, more for a stylised look).</td></tr><tr><td class="n"><code>Smoothing</code></td><td class="d">0.5</td><td>Steadies the measured camera motion (0 = raw, higher = smoother but later).</td></tr><tr><td class="n"><code>b<wbr>Follow<wbr>Roll</code></td><td class="d">on</td><td>Also skews with camera roll (the image twists).</td></tr><tr><td class="n"><code>Wobble</code></td><td class="d">0</td><td>Vibration seen as horizontal wobble, in pixels at 1080p (vehicle, drone, running). 0 = none.</td></tr><tr><td class="n"><code>Wobble<wbr>Frequency</code></td><td class="d">25 Hz</td><td>Vibration frequency in Hz. Near the readout rate the wobble bends into waves.</td></tr></tbody></table></div>
+<h2 id="smotion-smear6">Motion Smear</h2>
+<figure><img loading="lazy" alt="A fast turn smeared over the exposure time, with trails." src="img/e_MotionSmear.jpg"><figcaption>A fast turn smeared over the exposure time, with trails.</figcaption></figure>
+<p>The blur of a long exposure along fast camera turns, and optional ghost trails of earlier frames. Like Rolling Shutter, it measures the camera's rotation itself.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Shutter<wbr>Time</code></td><td class="d">0.033 s</td><td>Exposure time in seconds: 1/30 = 0.033 (video), 1/8 = 0.125 (dark scenes, very smeary).</td></tr><tr><td class="n"><code>Samples</code></td><td class="d">12</td><td>Samples along the smear. More = smoother and slower.</td></tr><tr><td class="n"><code>Max<wbr>Length</code></td><td class="d">0.08</td><td>Longest smear as a fraction of the screen width.</td></tr><tr><td class="n"><code>Smoothing</code></td><td class="d">0.3</td><td>Steadies the measured camera motion.</td></tr><tr><td class="n"><code>Trails</code></td><td class="d">0</td><td>Ghost trails: share of the previous frame that stays (0 = off, 0.5 = clear trails, 0.8 = heavy).</td></tr></tbody></table></div>
+<h2 id="scamera-auto-exposure6">Camera Auto Exposure</h2>
+<figure><img loading="lazy" alt="The camera has opened up and clipped the highlights." src="img/e_CameraAutoExposure.jpg"><figcaption>The camera has opened up and clipped the highlights.</figcaption></figure>
+<p>The exposure of a cheap camera: it meters the final image, adapts late, overshoots and swings back (pumping) and clips the highlights. It works on top of the engine's own exposure.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Compensation</code></td><td class="d">0</td><td>Brightness offset in stops.</td></tr><tr><td class="n"><code>Min<wbr>EV</code></td><td class="d">-2</td><td>Most the camera darkens, in stops (negative).</td></tr><tr><td class="n"><code>Max<wbr>EV</code></td><td class="d">2</td><td>Most the camera brightens, in stops.</td></tr><tr><td class="n"><code>Target<wbr>Brightness</code></td><td class="d">0.18</td><td>Average brightness the camera aims for (linear; 0.18 = middle grey).</td></tr><tr><td class="n"><code>Adaptation<wbr>Time</code></td><td class="d">1.2 s</td><td>About how long the camera takes to settle after a change, in seconds.</td></tr><tr><td class="n"><code>Pumping</code></td><td class="d">0.4</td><td>0 = settles smoothly; 1 = overshoots and swings back (pumping).</td></tr><tr><td class="n"><code>Center<wbr>Weight</code></td><td class="d">0.5</td><td>0 = meters the whole image; 1 = mostly the centre.</td></tr><tr><td class="n"><code>Highlight<wbr>Clip</code></td><td class="d">0.6</td><td>0 = highlights roll off softly; 1 = hard clip per channel (blown areas turn flat and shift colour).</td></tr></tbody></table></div>
+
+<div class="call tip"><b class="lab">Strong pumping</b><div><p>The engine's auto exposure adapts too, and the two can cancel out. For the strongest pumping, give the scene a fixed or slow engine exposure (Post Process Volume &gt; Exposure).</p></div></div>
+<h2 id="scamera-osd6">Camera OSD</h2>
+<figure><img loading="lazy" alt="REC, timecode, battery, PLAY and the date, in the built-in pixel font." src="img/e_CameraOSD.jpg"><figcaption>REC, timecode, battery, PLAY and the date, in the built-in pixel font.</figcaption></figure>
+<p>Text in the four corners, drawn with a built-in 5x7 pixel font, in capitals, up to 4 lines per corner.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Token</th>
+<th>Shows</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{REC}</code></td>
+<td>A blinking red dot (Blink Rate)</td>
+</tr>
+<tr>
+<td><code>{DOT}</code></td>
+<td>A steady red dot</td>
+</tr>
+<tr>
+<td><code>{DATE}</code> / <code>{TIME}</code></td>
+<td>Date and time, from the computer's clock or from <strong>Start Date Time</strong> (Clock)</td>
+</tr>
+<tr>
+<td><code>{TC}</code></td>
+<td>A timecode since the world started, at <strong>Timecode FPS</strong></td>
+</tr>
+<tr>
+<td><code>{PLAY}</code> <code>{PAUSE}</code> <code>{STOP}</code> <code>{BAT}</code></td>
+<td>Symbols</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Date Format</strong> and <strong>Time Format</strong> use <code>%Y %y %m %d %b</code> and <code>%H %I %M %S %p</code>. To change the text at runtime, add the layer with <strong>Instance Preset</strong> on, then change the effect on <strong>Get Layer Preset &gt; Find Effect</strong>.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Top<wbr>Left</code></td><td class="d">REC} REC</td><td>Text in the top-left corner (tokens below, up to 4 lines).</td></tr><tr><td class="n"><code>Top<wbr>Right</code></td><td class="d"></td><td>Text in the top-right corner.</td></tr><tr><td class="n"><code>Bottom<wbr>Left</code></td><td class="d"></td><td>Text in the bottom-left corner.</td></tr><tr><td class="n"><code>Bottom<wbr>Right</code></td><td class="d">DATE} / {TIME</td><td>Text in the bottom-right corner.</td></tr><tr><td class="n"><code>Date<wbr>Format</code></td><td class="d">%b. %d %Y</td><td>Strftime-like format of {DATE}: %Y year, %m month, %d day, %b month name (JAN), %y two-digit year.</td></tr><tr><td class="n"><code>Time<wbr>Format</code></td><td class="d">%I:%M:%S %p</td><td>Format of {TIME}: %H 24 h, %I 12 h, %M minutes, %S seconds, %p AM/PM.</td></tr><tr><td class="n"><code>Clock</code></td><td class="d">FixedStart</td><td>Real Clock: the computer&#x27;s date and time. Fixed Start: <code>StartDateTime</code> when the world starts, then running.</td></tr><tr><td class="n"><code>Start<wbr>Date<wbr>Time</code></td><td class="d">1998-10-31 23:41</td><td>Date and time shown when the world starts (Fixed Start).</td></tr><tr><td class="n"><code>Timecode<wbr>FPS</code></td><td class="d">30</td><td>Frames a second of {TC}.</td></tr><tr><td class="n"><code>Blink<wbr>Rate</code></td><td class="d">1</td><td>Blinks a second of {REC}.</td></tr><tr><td class="n"><code>Font<wbr>Size</code></td><td class="d">4</td><td>Size of one font pixel, in pixels at 1080p (a letter is 5x7 font pixels).</td></tr><tr><td class="n"><code>Margin</code></td><td class="d">70.0, 55.0</td><td>Distance from the screen edges, in pixels at 1080p.</td></tr><tr><td class="n"><code>Text<wbr>Color</code></td><td class="d">0.95, 0.95, 0.95, 1</td><td>Text colour. Alpha = opacity.</td></tr><tr><td class="n"><code>Rec<wbr>Color</code></td><td class="d">1, 0.04, 0.04, 1</td><td>Colour of the REC dot.</td></tr><tr><td class="n"><code>Shadow</code></td><td class="d">0.6</td><td>Dark outline behind the text (0..1), so it reads on bright images.</td></tr></tbody></table></div>
+<h2 id="ssignal-loss6">Signal Loss</h2>
+<figure><img loading="lazy" alt="A weak signal: glitch bands, tracking noise and snow." src="img/e_SignalLoss.jpg"><figcaption>A weak signal: glitch bands, tracking noise and snow.</figcaption></figure>
+<p>A breaking signal: glitch bands with split colour, tracking noise, snow, a rolling picture, washed-out colour and frozen frames. Unlike the other effects, the weight does not fade it in: it makes the signal worse. Above about 0.6 the picture starts to roll.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Strength</code></td><td class="d">1</td><td>How bad the signal is at full weight (0..1). Above ~0.6 the picture starts to roll; 1 is almost only noise.</td></tr><tr><td class="n"><code>Glitch</code></td><td class="d">1</td><td>Bands that jump sideways with split colour (digital glitches).</td></tr><tr><td class="n"><code>Tracking</code></td><td class="d">1</td><td>A rolling band of noise and shifted lines (VHS tracking).</td></tr><tr><td class="n"><code>Snow</code></td><td class="d">1</td><td>Static noise.</td></tr><tr><td class="n"><code>Roll</code></td><td class="d">1</td><td>The picture rolls vertically when the signal is very bad.</td></tr><tr><td class="n"><code>Color<wbr>Loss</code></td><td class="d">0.6</td><td>Washes the colour out.</td></tr><tr><td class="n"><code>Freeze</code></td><td class="d">0.5</td><td>How often the picture freezes for a moment.</td></tr><tr><td class="n"><code>Glitch<wbr>Rate</code></td><td class="d">6</td><td>New glitch patterns a second at full strength.</td></tr><tr><td class="n"><code>Band<wbr>Size</code></td><td class="d">24</td><td>Height of the glitch bands in pixels at 1080p.</td></tr></tbody></table></div>
+<h1 id="c7"><b>7</b><span>Volumes and layers</span></h1>
+<p>The look on screen is built every frame from the volumes around the camera and the layers that are active, in order of <strong>Priority</strong> (lower first). At equal priority, volumes come before layers. Each one draws its preset's effects at its weight.</p>
+<h2 id="skd-camera-lens-volume7">KD Camera Lens Volume</h2>
+<p>Place it from <strong>Place Actors</strong> (search <em>Lens</em>). Inside the volume the weight is <strong>Blend Weight</strong>; outside, it fades to nothing over <strong>Blend Radius</strong>. <strong>Unbound</strong> volumes cover the whole level. Volumes are drawn in the editor viewport too.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Preset</code></td><td class="d">none</td><td>The preset drawn inside the volume.</td></tr><tr><td class="n"><code>b<wbr>Enabled</code></td><td class="d">on</td><td>Off: the volume draws nothing.</td></tr><tr><td class="n"><code>b<wbr>Unbound</code></td><td class="d">off</td><td>Affects the whole level, wherever the camera is.</td></tr><tr><td class="n"><code>Blend<wbr>Radius</code></td><td class="d">100</td><td>Outside the volume, the preset fades out over this distance (cm).</td></tr><tr><td class="n"><code>Blend<wbr>Weight</code></td><td class="d">1</td><td>Weight inside the volume (0..1).</td></tr><tr><td class="n"><code>Priority</code></td><td class="d">0</td><td>Higher priorities are applied later (on top of lower ones). Shared with runtime layers.</td></tr></tbody></table></div>
+<h2 id="slayers7">Layers</h2>
+<p>A layer is a preset pushed at runtime with a weight and a priority. It fades in and out in real time, so it keeps working while the game is paused.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AddLayer(Preset, Weight, BlendInTime, Priority, bInstancePreset)</code></td>
+<td>Adds a layer and returns its handle.</td>
+</tr>
+<tr>
+<td><code>SetLayerWeight(Handle, Weight, BlendTime)</code></td>
+<td>Fades the layer to a new weight.</td>
+</tr>
+<tr>
+<td><code>RemoveLayer(Handle, BlendOutTime)</code></td>
+<td>Fades the layer out, then removes it.</td>
+</tr>
+<tr>
+<td><code>RemoveAllLayers(BlendOutTime)</code></td>
+<td>Removes every layer.</td>
+</tr>
+<tr>
+<td><code>IsLayerActive(Handle)</code> / <code>GetLayerWeight(Handle)</code></td>
+<td>The layer's state.</td>
+</tr>
+<tr>
+<td><code>GetLayerPreset(Handle)</code></td>
+<td>The preset the layer draws (its private copy with <em>bInstancePreset</em>).</td>
+</tr>
+<tr>
+<td><code>SetSoloLayer(Handle)</code> / <code>GetSoloLayer()</code></td>
+<td>Draws only this layer: no volumes, no other layers (photo modes). An empty handle ends it.</td>
+</tr>
+<tr>
+<td><code>SetLensEnabled(bEnabled)</code> / <code>IsLensEnabled()</code></td>
+<td>Turns the plugin off and on for this world.</td>
+</tr>
+</tbody>
+</table></div>
+<p>All of them are on the <strong>KD Camera Lens Subsystem</strong> (a world subsystem). With <strong>bInstancePreset</strong>, the layer draws a private copy of the preset: change its settings at runtime (<code>GetLayerPreset</code> &gt; <code>FindEffect</code>) without touching the asset.</p>
+<div class="call note"><b class="lab">Console</b><div><p><code>r.KDCameraLens 0</code> turns every effect off, in every world, for quick comparisons.</p></div></div>
+<h1 id="c8"><b>8</b><span>Components</span></h1>
+<h2 id="skd-camera-lens8">KD Camera Lens</h2>
+<p>Drives one preset from an actor, without Blueprint wiring. Add it to a character for a bodycam look from the start, or to switch a look on a key.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ActivateLens</code> / <code>DeactivateLens</code> / <code>ToggleLens</code></td>
+<td>Fades the preset in or out (Blend In / Blend Out Time).</td>
+</tr>
+<tr>
+<td><code>IsLensActive</code></td>
+<td>Whether it is on.</td>
+</tr>
+<tr>
+<td><code>Pulse(PeakWeight, InTime, HoldTime, OutTime)</code></td>
+<td>A short flash, for example DA_KDLens_DamageFlash from a damage event.</td>
+</tr>
+<tr>
+<td><code>SetPreset</code> / <code>GetActivePreset</code></td>
+<td>Changes the preset, or returns the one drawn.</td>
+</tr>
+</tbody>
+</table></div>
+<p>With <strong>Auto Activate</strong> on, the preset is on from the start.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Preset</code></td><td class="d">none</td><td>The preset this component draws.</td></tr><tr><td class="n"><code>Weight</code></td><td class="d">1</td><td>Weight when active (0..1).</td></tr><tr><td class="n"><code>Blend<wbr>In<wbr>Time</code></td><td class="d">0.3</td><td>Seconds to fade in on <code>ActivateLens</code>.</td></tr><tr><td class="n"><code>Blend<wbr>Out<wbr>Time</code></td><td class="d">0.3</td><td>Seconds to fade out on <code>DeactivateLens</code>.</td></tr><tr><td class="n"><code>Priority</code></td><td class="d">100</td><td>Order against volumes and other layers (higher = drawn later, on top).</td></tr><tr><td class="n"><code>b<wbr>Instance<wbr>Preset</code></td><td class="d">off</td><td>Uses a private copy of the preset, so <code>GetPreset</code>() can be changed at runtime without touching the asset.</td></tr><tr><td class="n"><code>b<wbr>Only<wbr>Locally<wbr>Controlled</code></td><td class="d">on</td><td>Only for the local player&#x27;s own pawn or controller (and always for actors that belong to no pawn).</td></tr></tbody></table></div>
+<h2 id="skd-camera-lens-signal8">KD Camera Lens Signal</h2>
+<p>For a picture that breaks up: add it to the actor that carries the camera (a drone, a body-worn camera, the player).</p>
+<ul>
+<li><strong>Distance:</strong> set a <strong>Transmitter</strong>. Up to <strong>Full Signal Distance</strong> the picture is clean; at <strong>No Signal Distance</strong> the signal is lost.</li>
+<li><strong>Bursts:</strong> <code>AddInterference(Strength, Duration, FadeOutTime)</code> for an explosion or an EMP. <code>ClearInterference</code> ends them.</li>
+<li><strong>Your own logic:</strong> <strong>Manual Loss</strong> (0 to 1) for jammers, walls or story events.</li>
+</ul>
+<p>The loss shown is the largest of the three, smoothed over <strong>Response Time</strong>. It becomes the weight of a layer with <strong>Preset</strong> (DA_KDLens_SignalLoss by default). <code>GetSignalLoss</code> returns it.</p>
+<div class="tw"><table class="set"><thead><tr><th class="n">Setting</th><th class="d">Default</th><th>What it does</th></tr></thead><tbody><tr><td class="n"><code>Preset</code></td><td class="d">none</td><td>Preset with a Signal Loss effect.</td></tr><tr><td class="n"><code>Priority</code></td><td class="d">200</td><td>Order against volumes and other layers (higher = drawn later, on top).</td></tr><tr><td class="n"><code>Transmitter</code></td><td class="d">none</td><td>Where the signal comes from. None = no distance loss (only bursts and <code>ManualLoss</code>).</td></tr><tr><td class="n"><code>Full<wbr>Signal<wbr>Distance</code></td><td class="d">2000 cm</td><td>Up to this distance (cm) the picture is perfect.</td></tr><tr><td class="n"><code>No<wbr>Signal<wbr>Distance</code></td><td class="d">6000 cm</td><td>At this distance (cm) the signal is lost.</td></tr><tr><td class="n"><code>Manual<wbr>Loss</code></td><td class="d">0</td><td>Extra loss set by your own logic (0..1): jammers, walls, story events.</td></tr><tr><td class="n"><code>Response<wbr>Time</code></td><td class="d">0.25 s</td><td>Seconds the shown loss takes to follow changes (0 = at once).</td></tr><tr><td class="n"><code>b<wbr>Only<wbr>Locally<wbr>Controlled</code></td><td class="d">on</td><td>Only for the local player&#x27;s own pawn or controller (and always for actors that belong to no pawn).</td></tr></tbody></table></div>
+<h2 id="smultiplayer-and-split-screen8">Multiplayer and split screen</h2>
+<p>Looks are local: nothing is replicated. Both components have <strong>Only Locally Controlled</strong> on by default, so on each machine only the local player's own pawn changes the screen. In split screen, volumes and layers belong to the world: they show in every player's view. Each view keeps its own history for the effects that use earlier frames.</p>
+<h1 id="c9"><b>9</b><span>C++: writing your own effect</span></h1>
+<p>An effect is two classes: the settings (a <code>UKDCameraLensEffect</code>, a UObject edited in the preset) and the render data (a plain struct copied to the render thread every frame).</p>
+<div class="codehilite"><pre><span></span><code><span class="c1">// MyLensEffect.h</span>
+<span class="n">UCLASS</span><span class="p">(</span><span class="n">meta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">DisplayName</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"My Effect"</span><span class="p">))</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">UMyLensEffect</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n">UKDCameraLensEffect</span>
+<span class="p">{</span>
+<span class="w">    </span><span class="n">GENERATED_BODY</span><span class="p">()</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">UPROPERTY</span><span class="p">(</span><span class="n">EditAnywhere</span><span class="p">,</span><span class="w"> </span><span class="n">BlueprintReadWrite</span><span class="p">,</span><span class="w"> </span><span class="n">Category</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"My Effect"</span><span class="p">)</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">Amount</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.5f</span><span class="p">;</span>
+<span class="k">protected</span><span class="o">:</span>
+<span class="w">    </span><span class="k">virtual</span><span class="w"> </span><span class="n">TSharedPtr</span><span class="o">&lt;</span><span class="n">FKDCameraLensRenderEffect</span><span class="p">,</span><span class="w"> </span><span class="n">ESPMode</span><span class="o">::</span><span class="n">ThreadSafe</span><span class="o">&gt;</span><span class="w"> </span><span class="n">CreateRenderEffectImpl</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">FKDCameraLensEffectContext</span><span class="o">&amp;</span><span class="w"> </span><span class="n">Context</span><span class="p">)</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="k">override</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div>
+
+<p><code>CreateRenderEffectImpl</code> returns a subclass of <code>FKDCameraLensRenderEffect</code> filled with plain values. Its <code>AddPasses</code> runs on the render thread: it receives the image so far and returns the new one, usually with one <code>AddDrawScreenPass</code> and your own global shader. See <code>KDCameraLensPasses.cpp</code> for every effect of the plugin.</p>
+<ul>
+<li><strong>Earlier frames:</strong> keep textures in <code>History.Get(HistoryId)</code>, one entry per view (see Interlace and Motion Smear).</li>
+<li><strong>Bright areas:</strong> <code>KDLensAddBrightGlow</code> returns the blurred bright parts of the image (used by Halation and Lens Dirt).</li>
+<li><strong>Camera motion:</strong> <code>KDLensUpdateCameraMotion</code> returns the camera's screen motion (used by Rolling Shutter and Motion Smear).</li>
+</ul>
+<p>The new effect shows up in <strong>+ Add Effect</strong> and in the preset's list by itself.</p>
+<h1 id="c10"><b>10</b><span>Notes and troubleshooting</span></h1>
+<h2 id="snotes10">Notes</h2>
+<ul>
+<li>The effects are drawn after the tonemapper, on the final image. Thresholds (Halation, Lens Dirt) are screen brightness from 0 to 1.</li>
+<li>Scene captures, reflection captures and views without post-processing are left alone, so security monitors made with a scene capture need their own look on the monitor material.</li>
+<li>Rolling Shutter, Motion Smear and Interlace react to the camera's turns, not to its movement, which is where the effects show most.</li>
+<li>Each effect is one or two full-screen passes. Motion Smear's cost grows with <strong>Samples</strong>; turn off the effects you do not see.</li>
+</ul>
+<h2 id="snothing-changes-on-screen10">Nothing changes on screen</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The plugin is enabled and the editor was restarted</td>
+<td>The render passes register at startup.</td>
+</tr>
+<tr>
+<td>The camera is inside the volume, or the volume is Unbound</td>
+<td>Outside, the weight fades out over Blend Radius.</td>
+</tr>
+<tr>
+<td>The volume or effect is Enabled and Intensity is above 0</td>
+<td>Either one at 0 draws nothing.</td>
+</tr>
+<tr>
+<td><code>r.KDCameraLens</code> is 1 and <code>SetLensEnabled</code> was not turned off</td>
+<td>Both switch everything off.</td>
+</tr>
+<tr>
+<td>The view has post-processing</td>
+<td>Views without it (some captures, some tools) are skipped.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="srolling-shutter-or-motion-smear-do-nothing10">Rolling Shutter or Motion Smear do nothing</h2>
+<p>They react to the camera turning. A still camera, or one that only moves, shows no effect. Raise <strong>Motion Scale</strong> or <strong>Readout Time</strong> for a stronger look.</p>
+<h2 id="sthe-exposure-does-not-pump10">The exposure does not pump</h2>
+<p>The engine's own auto exposure is adapting too. See <em>Strong pumping</em> in chapter 6.</p>
+<h2 id="ssupport10">Support</h2>
+<p>Questions and bug reports: the Issues page of <code>github.com/urielcruzmar/kd-camera-lens</code>. Please give the engine version, the preset and a screenshot.</p></main></div><footer>KD: Camera Lens 1.0.0 &middot; Unreal Engine 5.7, 5.8 and 5.9 &middot; Uriel Cruz</footer></body></html>
